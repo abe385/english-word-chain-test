@@ -2768,8 +2768,6 @@
 
   // ================= INIT =================
   refreshTierUI();
-})();
-
 
   // ==================== PWA「ホーム画面に追加」機能 ====================
   let deferredInstallPrompt = null;
@@ -2810,6 +2808,7 @@
     navigator.serviceWorker.register('service-worker.js').catch(() => {});
   }
 
+})();
 </script>
 
 </body>

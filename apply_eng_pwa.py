@@ -119,11 +119,12 @@ event_code = """
     navigator.serviceWorker.register('service-worker.js').catch(() => {});
   }
 """
-last_script_idx = content.rfind('</script>')
+last_script_idx = content.rfind('\n  refreshTierUI();\n})();')
 if last_script_idx < 0:
-    print("エラー: </script> タグが見つかりませんでした")
+    print("エラー: IIFEの終端(refreshTierUI(); ... })();)が見つかりませんでした")
     sys.exit(1)
-content = content[:last_script_idx] + event_code + "\n" + content[last_script_idx:]
+insert_pos = last_script_idx + len('\n  refreshTierUI();')
+content = content[:insert_pos] + event_code + content[insert_pos:]
 print("③ PWAインストール機能の追加: OK")
 
 with open(HTML_PATH, "w", encoding="utf-8") as f:
